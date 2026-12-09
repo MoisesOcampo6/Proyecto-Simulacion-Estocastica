@@ -16,7 +16,7 @@ Esta nueva integral se construye primero para procesos simples, a partir de suma
 
 \begin{definition}[Integral de Itô para procesos simples]
     \label{def:ito_simp}
-    Sea $f$ una función tal que $f \in L^2([S,T]) c.s.$ con $\omega \mapsto f(s)$  $ \mathcal{F}_s $-medible para toda $s:S\leq s \leq T$, con $( \mathcal{F})_t$ no-anticipativas respecto a $W$ (o sea, que no puedan "ver" mas allá del presente de $W$ ). Entonces definimos a la integral de Itô para procesos simples como:
+    Sea $f$ una función tal que $f \in L^2([S,T]) c.s.$ con $\omega \mapsto f(s)$  $ \mathcal{F}_s $-medible para toda $s:S\leq s \leq T$, con $( \mathcal{F})_t$ no-anticipativas respecto a $W$ (o sea, que no puedan "ver" mas allá del presente de $W$). Entonces definimos a la integral de Itô para procesos simples como:
     \begin{equation}
         \int_{S}^{T} f dW = \sum_{j = 0}^{n-1} e_j\big(W(t_{j+1})-W(t_j)\big)
     \end{equation}
@@ -29,15 +29,16 @@ Nos interesa extender esta definición para procesos en general, entonces consid
     El espacio de los procesos simples no-anticipativos que están en $L^2(S,T)$ c.s. es denso en el espacio de procesos no-anticipativos que están en $L^2(S,T)$ c.s.
 \end{lemma}
 
-\begin{definition}[Integral de Itô.] Sea $f$ una función no-anticipativa, con $f \in L^2(S,T)$ c.s. y sea $(f_n)_{n\in\mathbb{N}}$ obtenida a partir del lema \ref{lem:densidad}. La integral de Itô de $f$ respecto al movimiento browniano sobre $[S,T]$ es:
+\begin{definition}[Integral de Itô.] Sea $f$ una función no-anticipativa, con $f \in L^2(S,T)$ c.s. y sea $(f_n)_{n\in\mathbb{N}}$ tal que converge a $f$, cuya existencia se asegura por el lema \ref{lem:densidad}. La integral de Itô de $f$ con respecto al movimiento browniano $W$ sobre $[S,T]$ es:
+    \label{def:int_ito}
     \begin{equation}
-        \int_{S}^{T} dW := \lim_{n\to\infty} f_n dW \qquad (\text{límite en } L^2( \mathbb{P} ) )
+        \int_{S}^{T} f dW := \lim_{n\to\infty} f_n dW \qquad (\text{límite en } L^2( \mathbb{P} ) )
     \end{equation}
 \end{definition}
 
 \begin{observation}
     \label{obs:prop_int}
-    Esta integral cumple las propiedades que esperamos de una integral, como la linealidad; además absorbe indicadoras, tiene media cero y cumple una propiedad que nos permite relacionar la esperanza de una integral estocástica con la integral determinista de una esperanza.
+    Esta integral cumple las propiedades que esperamos de una integral, como la linealidad; además absorbe indicadoras, tiene media cero y cumple una propiedad que nos permite relacionar la esperanza de una integral estocástica con la integral determinista de una esperanza (isometría de Itô).
 \end{observation}
 
 \begin{lemma}[Isometría de Itô]
@@ -62,10 +63,12 @@ La integral de Itô nos lleva a la definición de una ecuación diferencial esto
 \end{equation}
 que abreviamos de la forma:
 \begin{equation*}
-    dX_t = \mu(t,X_t) dt + \sigma(t,X_t) dW_t, \quad \text{con } X_0 \text{dada}
+    dX_t = \mu(t,X_t) dt + \sigma(t,X_t) dW_t, \quad \text{con } X_0 \text{ dada}
 \end{equation*}
 A $\mu$ se le llama coeficiente de deriva y a $\sigma$, coeficiente de difusión.
 \end{definition}
+
+\todo[inline]{cambiar notación de coeficientes en la definicion anterior (?) se confunde con los coeficientes (constantes) en la definición del movimiento browniano geométrico}
 
 \begin{theorem}[existencia y unicidad]
 \label{teo:eyu}
@@ -215,10 +218,10 @@ entonces $S(t)$ es positiva y se distribuye log-normal casi seguramente.
 
 Fijemos a un tiempo $t$ y sea $\Delta > 0$. Denotemos por $R$ al log-retorno en el intervalo $[t,t+\Delta]$ que está dado por:
 
-\begin{equation*}
+\begin{equation}
     \label{eq:log_ret}
     R = \int_{t}^{t+\Delta} m(\alpha(u))du + \int_{t}^{t+\Delta} \sigma(\alpha(u))dW(u)
-\end{equation*}
+\end{equation}
 
 y consideremos los siguientes casos:
 
@@ -229,19 +232,19 @@ y consideremos los siguientes casos:
         \end{equation}
 
         \begin{proof}
-            Las integrales en \ref{eq:log_ret} tienen integrandos constantes $m_i$ y $\sigma_i$; entonces la primera integral es $m_i \Delta$ y la segunda es $\sigma_i(W(t+\Delta)-W(t))$ y se distribuye $N(0,\sigma_i^2\Delta)$.
+            Las integrales en la ecuación \ref{eq:log_ret} tienen integrandos constantes $m_i$ y $\sigma_i$; entonces la primera integral es $m_i \Delta$ y la segunda es $\sigma_i(W(t+\Delta)-W(t))$ y se distribuye $N(0,\sigma_i^2\Delta)$.
         \end{proof}
 
     \item \textbf{Cambio de régimen en } $\Delta$. Condicionalmente en la trayectoria de $\alpha(t)$ sobre $[t,t+\Delta]$: en particular en el tiempo de estancia $\tau = \int_{t}^{t+\Delta} \mathds{1}_{\{\alpha(u)=1\}}du$ (suponiendo que $\alpha(t)=1$), se tiene que:
 
         \begin{equation}
+            \label{eq:distrib_logret}
             R \sim N \left( m_1 \tau + m_2 (\Delta - \tau), \sigma^2_1 \tau + \sigma^2_2 (\Delta-\tau) \right) 
         \end{equation}
 
         \begin{proof}
             La primera integral en \ref{eq:log_ret} es determinista, dado que $\sigma\{\alpha(u):u\in[t,t+\Delta]\}$ y $\alpha(t) = 1$.
             \begin{equation}
-                \label{eq:distrib_logret}
                 \int_{t}^{t+\delta} m(\alpha(u))du = m_1 \tau + m_2 (\Delta - \tau)
             \end{equation}
 
