@@ -1,5 +1,263 @@
 \documentclass[../proyexto.tex]{subfiles}
 
 \begin{document}
-    aquí va la sección de modelo
+
+En toda esta sección consideremos el espacio de probabilidad $(\Omega,\mathcal{F}, \mathbb{P}) $ junto con el movimiento Browniano estándar $W(t)$.
+
+\subsubsection{Preliminares}
+
+Primero vamos a establecer los conceptos clave del cálculo estocástico para poder formular el modelo de ecuaciones diferenciales estocásticas con cambios de régimen para el movimiento browniano geométrico.
+
+Sea $W$ un movimiento browniano estándar sobre $(\Omega, \mathcal{F}, (\mathcal{F})_t , \mathbb{P}  )$ donde la filtración es la natural de $W$.
+
+Dada la no-diferenciabilidad del movimiento browniano y que este objeto matemático no es compatible con la integral de Riemann-Stieltjes (pues sus trayectorias no tienen variación acotada c.s.), es necesario construir una integral distinta para tener una teoría del cálculo estocástico.
+
+Esta nueva integral se construye primero para procesos simples, a partir de sumas de Riemann-Stieltjes, evaluando en el extremo izquierdo para cada intervalo donde el proceso es constante (para así asegurar de que la integral sea una martingala):
+
+\begin{definition}[Integral de Itô para procesos simples]
+    \label{def:ito_simp}
+    Sea $f$ una función tal que $f \in L^2([S,T]) c.s.$ con $\omega \mapsto f(s)$  $ \mathcal{F}_s $-medible para toda $s:S\leq s \leq T$, con $( \mathcal{F})_t$ no-anticipativas respecto a $W$ (o sea, que no puedan "ver" mas allá del presente de $W$ ). Entonces definimos a la integral de Itô para procesos simples como:
+    \begin{equation}
+        \int_{S}^{T} f dW = \sum_{j = 0}^{n-1} e_j\big(W(t_{j+1})-W(t_j)\big)
+    \end{equation}
+\end{definition}
+
+Nos interesa extender esta definición para procesos en general, entonces consideramos el siguiente resultado:
+
+\begin{lemma}[Densidad de los procesos simples]
+    \label{lem:densidad}
+    El espacio de los procesos simples no-anticipativos que están en $L^2(S,T)$ c.s. es denso en el espacio de procesos no-anticipativos que están en $L^2(S,T)$ c.s.
+\end{lemma}
+
+\begin{definition}[Integral de Itô.] Sea $f$ una función no-anticipativa, con $f \in L^2(S,T)$ c.s. y sea $(f_n)_{n\in\mathbb{N}}$ obtenida a partir del lema \ref{lem:densidad}. La integral de Itô de $f$ respecto al movimiento browniano sobre $[S,T]$ es:
+    \begin{equation}
+        \int_{S}^{T} dW := \lim_{n\to\infty} f_n dW \qquad (\text{límite en } L^2( \mathbb{P} ) )
+    \end{equation}
+\end{definition}
+
+\begin{observation}
+    \label{obs:prop_int}
+    Esta integral cumple las propiedades que esperamos de una integral, como la linealidad; además absorbe indicadoras, tiene media cero y cumple una propiedad que nos permite relacionar la esperanza de una integral estocástica con la integral determinista de una esperanza.
+\end{observation}
+
+\begin{lemma}[Isometría de Itô]
+    \label{lem:iso_ito}
+    Se cumple que
+    \begin{equation}
+        \mathbb{E}  \left( \int_{0}^{T} X(t) dW(t) \right)^2 = \int_{0}^{T} \mathbb{E} \big( X^2(t) \big) dt
+    \end{equation}
+\end{lemma}
+
+\begin{observation}
+    Estas propiedades se cumplen para las integrales de procesos simples y se extienden a las integrales de procesos en general (usando la convergencia en $L^2(\Omega)$  de los primer y segundo momentos de sucesiones variables aleatorias).
+\end{observation}
+
+\todo[inline]{poner fórmula de Itô}
+
+La integral de Itô nos lleva a la definición de una ecuación diferencial estocástica, que en realidad es una ecuación integral estocástica pues propiamente no existe una derivada estocástica.
+
+\begin{definition}[Ecuación Diferencial Estocástica] Sea $T > 0$, sea $W$ un movimiento browniano definido sobre $(\Omega, \mathcal{F}, \mathbb{P}) $ con filtración natural $( \mathcal{F}_t^W )_{t\geq 0}$, sea $X_0$ una variable aleatoria $F_0^W$-medible y sean $\mu,\sigma:[0,T]\times\mathbb{R} \to \mathbb{R} $ funciones borel-medibles. Una ecuación diferencial estocástica $EDE$ con condición inicial $X_0$ es la ecuación integral
+\begin{equation}
+    X_t = X_0 + \int_{0}^{t} \mu(s,X_s)ds + \int_{0}^{t} \sigma(s,X_s) dW_s, \quad 0\leq t \leq T,
+\end{equation}
+que abreviamos de la forma:
+\begin{equation*}
+    dX_t = \mu(t,X_t) dt + \sigma(t,X_t) dW_t, \quad \text{con } X_0 \text{dada}
+\end{equation*}
+A $\mu$ se le llama coeficiente de deriva y a $\sigma$, coeficiente de difusión.
+\end{definition}
+
+\begin{theorem}[existencia y unicidad]
+\label{teo:eyu}
+Sean $T>0$ y $b,\sigma:[0,T]\times\mathbb{R}\to\mathbb{R}$ funciones medibles que satisfacen las siguientes condiciones:
+\begin{enumerate}
+        \item[(i)] \emph{crecimiento lineal}: existe una constante $C>0$ tal que
+        \[
+        \label{eq:crecimiento}
+        \big|b(t,x)\big|+\big|\sigma(t,x)\big|\le C\big(1+|x|\big),\qquad (t,x)\in[0,T]\times\mathbb{R},
+        \]
+        \item[(ii)] \emph{condición de Lipschitz en la segunda variable}: existe una constante $D>0$ tal que
+        \[
+        \label{eq:lipschitz}
+        \big|b(t,x)-b(t,y)\big|+\big|\sigma(t,x)-\sigma(t,y)\big|\le D\,|x-y|,
+        \]
+        para cualesquiera $t\in[0,T]$ y $x,y\in\mathbb{R}$.
+\end{enumerate}
+Sea $Z$ una variable aleatoria independiente de la $\sigma$-álgebra $\mathcal{F}^W_\infty=\sigma(W_s:\,s\ge0)$, con $\mathbb{E}[Z^2]<\infty$. Entonces la ecuación diferencial estocástica
+\[
+\label{eq:ede_teor}
+dX_t=b(t,X_t)\,dt+\sigma(t,X_t)\,dW_t,\qquad 0\le t\le T,\quad X_0=Z,
+\]
+tiene una única solución $X$ con respecto a la condición inicial $Z$, con trayectorias continuas, adaptada a la filtración $(\mathcal{F}^Z_t)$ dada por
+\[
+    \mathcal{F}^Z_t=\sigma\big(Z,\,W_s:\,0\le s\le t\big),
+\]
+y tal que
+\[
+\label{eq:integrabilidad}
+\mathbb{E}\bigg[\int_0^TX_t^2\,dt\bigg]<\infty.
+\]
+Única significa que si $X$ y $\tilde X$ son dos soluciones de \eqref{eq:ede_teor} (con el mismo $Z$ y el mismo $W$), entonces
+\[
+\mathbb{P}\big(X_t=\tilde X_t\ \forall t\in[0,T]\big)=1.
+\]
+\end{theorem}
+
+Ahora estudiemos el Movimiento Browniano Geométrico.
+
+\begin{definition}[Movimiento Browniano Geométrico]
+    \label{def:mbg}
+    Al movimiento browniano geométrico lo definimos a partir de la siguiente ecuación diferencial estocástica:
+    \begin{equation}
+        dS(t) = \mu S(t) dt + \sigma S(t) dW(t), \quad S(0) = S_0 > 0
+    \end{equation}
+    con $\mu, \sigma \in \mathbb{R}  $ 
+\end{definition}
+
+\begin{observation}
+    \label{obs:sol_mbg}
+    Además, la solución de la EDE que define el movimiento browniano geométrico está dada explícitamente gracias a la fórmula de Itô.
+    \begin{equation}
+        \label{eq:sol_mbg}
+        S(t) = S_0 exp \left( \left( \mu - \frac{1}{2}\sigma^2 \right)t + \sigma W(t) \right) 
+    \end{equation}
+
+\end{observation}
+
+    \todo[inline]{poner calculos para obtener la solución}
+\subsubsection{Ecuaciones Diferenciales Estocásticas con Switching Markoviano}
+
+Una difusión modulada por una cadena de Markov es una ecuación diferencial estocástica cuyos coeficientes dependen del estado 'actual' de la cadena de Markov.
+
+\begin{definition}[Difusión Markov-modulada]
+    \label{def:ede_sm}
+    Sea $\alpha(t)$ una cadena de Markov a tiempo continuo con espacio de estados $\mathcal{M} = \{1,\cdots,m\}$ con matriz generadora $Q = (q_{ij})_{i,j\in\mathcal{M}}$. Entonces, un proceso que satisface
+
+\begin{equation}
+\label{eq:ede_sm}
+    dX(t) = b\big(X(t),\alpha(t)\big)dt + \sigma\big(X(t),\alpha(t)\big)dW(t), X(0)=X_{0}
+\end{equation}
+
+se llama difusión markov-modulada. Es decir, una difusión markov-modulada es la solución a una ecuación diferencial estocástica con switching Markoviano.
+
+\end{definition}
+
+\begin{observation}
+\label{obs:coef_const}
+Notemos que la cadena permanece en un cierto estado durante un tiempo que se distribuye de manera exponencial, y después da un salto. Entre dos saltos consecutivos, $\alpha(t)$ es constante. Entonces en este intervalo aleatorio de tiempo, la ecuación \ref{eq:ede_sm} es una ecuación diferencial estocástica ordinaria (en el sentido de Itô) para el régimen que corresponde a $\alpha(t)$.
+\end{observation}
+
+La observación anterior garantiza la existencia de las difusiones Markov-moduladas (dado que $b$ y $\sigma$ cumplan las condiciones de Liptchitz y de crecimiento lineal).
+
+Supongamos ahora que $\alpha$ tiene dos estados: $\mathcal{M} = \{1,2\}$. Entonces su generador es
+
+\[ Q =
+\begin{pmatrix}
+    -\lambda_1 & \lambda_1 \\
+    \lambda_2 & -\lambda_2 \\
+\end{pmatrix},
+\]
+donde $\lambda_1$ está asociado al estado $1$ y $\lambda_2$ está asociado al $2$.
+
+En el contexto de esta aplicación, denotamos por $\mu(i)>0$ a la deriva y a la volatilidad, respectivamente, en el estado $i\in\mathcal{M}$. Y
+\begin{equation}
+    m(i) = \mu(i) - \frac{1}{2}\sigma^2(i), i \in \mathcal{M}
+\end{equation}
+es la log-deriva.
+
+\subsubsection{Movimiento Browniano Geométrico y su log-retorno}
+
+Como se vio en la sección de preliminares, el movimiento browniano geométrico está dado por la ecuación diferencial estocástica
+\begin{equation*}
+    dS(t) = \mu S(t)dt + \sigma S(t) dW(t), S(0)=S_0
+\end{equation*}
+y su solución está dada por:
+\begin{equation*}
+    \left( \mu - \frac{1}{2}\sigma^2 \right)dt + \sigma dW(t)
+\end{equation*}
+
+Si integramos y exponenciamos lo anterior, obtenemos
+
+\begin{equation}
+    S(t) = S_0 exp \left( (\mu - \frac{1}{2} \sigma^2) t + \sigma W(t) \right) 
+\end{equation}
+
+entonces $S(t)$ es positiva y se distribuye log-normal casi seguramente.
+
+\begin{proposition}
+    \label{prop:sol_expl}
+    La (única) solución fuerte a la ecuación es:
+
+    \begin{equation}
+        S(t) = x exp \left( \int_{s}^{t} m(\alpha(u))du + \int_{s}^{t} \sigma(\alpha(u)) dW(u) \right) 
+    \end{equation}
+
+    además el proceso $S(t),\alpha(t)$ es un proceso de Markov.
+\end{proposition}
+
+\begin{observation}
+    \label{obs:sol_expl_sim}
+    Esta fórmula es escencial para la simulación.
+\end{observation}
+
+\todo[inline]{conectar esto con la parte de simulación}
+
+\begin{observation}
+    \label{obs:generador_par}
+    El generador de $\big( X(t), \alpha(t)\big)$ es tal que para cualquier función $f(x,i)$, $C^2$ en su primera variable:
+    \begin{equation}
+        \mathcal{L}f(x,i) = b(x,i)\partial_x f(x,i) + \frac{1}{2}\sigma^2(x,i)\partial^2_{xx}f(x,i) + \sum_{j\in \mathcal{M}}q_{ij}f(x,j)
+    \end{equation}
+    El generador $ \mathcal{L} $ determina el comportamiento de $(X,\alpha)$  en probabilidad. 
+\end{observation}
+
+\subsubsection{Ley condicional del log-retorno}
+
+Fijemos a un tiempo $t$ y sea $\Delta > 0$. Denotemos por $R$ al log-retorno en el intervalo $[t,t+\Delta]$ que está dado por:
+
+\begin{equation*}
+    \label{eq:log_ret}
+    R = \int_{t}^{t+\Delta} m(\alpha(u))du + \int_{t}^{t+\Delta} \sigma(\alpha(u))dW(u)
+\end{equation*}
+
+y consideremos los siguientes casos:
+
+\begin{enumerate}
+    \item \textbf{Régimen constante.} Supongamos que $\alpha(u) = i$ para toda $u \in [t,t+\Delta]$, entonces
+        \begin{equation}
+            R \sim N(m_i\Delta, \sigma_i^2\Delta)
+        \end{equation}
+
+        \begin{proof}
+            Las integrales en \ref{eq:log_ret} tienen integrandos constantes $m_i$ y $\sigma_i$; entonces la primera integral es $m_i \Delta$ y la segunda es $\sigma_i(W(t+\Delta)-W(t))$ y se distribuye $N(0,\sigma_i^2\Delta)$.
+        \end{proof}
+
+    \item \textbf{Cambio de régimen en } $\Delta$. Condicionalmente en la trayectoria de $\alpha(t)$ sobre $[t,t+\Delta]$: en particular en el tiempo de estancia $\tau = \int_{t}^{t+\Delta} \mathds{1}_{\{\alpha(u)=1\}}du$ (suponiendo que $\alpha(t)=1$), se tiene que:
+
+        \begin{equation}
+            R \sim N \left( m_1 \tau + m_2 (\Delta - \tau), \sigma^2_1 \tau + \sigma^2_2 (\Delta-\tau) \right) 
+        \end{equation}
+
+        \begin{proof}
+            La primera integral en \ref{eq:log_ret} es determinista, dado que $\sigma\{\alpha(u):u\in[t,t+\Delta]\}$ y $\alpha(t) = 1$.
+            \begin{equation}
+                \label{eq:distrib_logret}
+                \int_{t}^{t+\delta} m(\alpha(u))du = m_1 \tau + m_2 (\Delta - \tau)
+            \end{equation}
+
+            Para la segunda integral de \ref{eq:log_ret}, el integrando (que denotaremos por $g$ ) es constante por intervalos, entonces su integral de Itô es Gaussiana con varianza $\int g^2$. Para calcular la integral, podemos usar un límite de procesos simples: la integral de $g$ es el límite en $L^2$ de las sumas $\sum_{k = 1}^{^n} g(u_k)(W(u_{k+1})-W(u_{k}))$ de Gaussianas independientes, centradas y con varianzas $g^2(u_k)(u_{k+1}-u_k)$, entonces por continuidad:
+            \begin{equation*}
+                \int_{t}^{t+\Delta} \sigma(\alpha(u))dW(u) \sim N \left(0, \sigma_1^2 \tau + \sigma_2^2 (\Delta - \tau)  \right) 
+            \end{equation*}
+            Esta Gaussiana es independiente de $\tau$ y de la integral de la deriva pues $\alpha$ es independiente de $W$ y $\tau$ y la deriva son funciones de $\alpha$.
+
+            Por lo tanto, la relación \ref{eq:distrib_logret} se cumple.
+        \end{proof}
+\end{enumerate}
+
+Ahora calculamos la distribución no-condicional de $R$.
+
+
+\todo[inline]{modelo de mezcla gaussiana: espantoso}
+
 \end{document}

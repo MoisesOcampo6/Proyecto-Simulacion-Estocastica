@@ -12,6 +12,19 @@
 \usepackage{booktabs}
 \usepackage{tikz-qtree}
 \usetikzlibrary{arrows.meta, positioning, backgrounds}
+\usepackage{dsfont}
+
+
+\newtheorem{theorem}[subsection]{Teorema}
+\newtheorem{afirmation}[subsection]{Afirmaci\'on}
+\newtheorem{proposition}[subsection]{Proposici\'on}
+\newtheorem{lemma}[subsection]{Lema}
+\theoremstyle{definition}
+\newtheorem{definition}[subsection]{Definici\'on}
+\newtheorem{example}[subsection]{Ejemplo}
+\newtheorem{notation}[subsection]{Notaci\'on}
+\newtheorem{observation}[subsection]{Observaci\'on}
+\newtheorem{corolary}[subsection]{Corolario}
 
 %\setlength{\parindent}{0pt}
 
@@ -21,10 +34,10 @@
 
 \begin{document}
 \maketitle
+\tableofcontents
 
-\listoftodos
-
-\section{Introducción}
+\section*{Introducción}
+\addcontentsline{toc}{section}{Introducción}
 \subfile{secciones/intro}
 
 \section{Modelo}
