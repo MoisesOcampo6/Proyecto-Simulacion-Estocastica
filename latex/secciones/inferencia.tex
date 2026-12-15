@@ -1,5 +1,70 @@
-\documentclass[../proyexto.tex]{subfiles}
+\documentclass[../proyecto.tex]{subfiles}
 
 \begin{document}
-    aquí va la sección de inferencia
+El problema de inferencia es el siguiente: dados los log-retornos diarios $r_1, \cdots, r_n$ generados por un movimiento browniano geométrico de dos regímenes, queremos estimar el siguiente vector de seis parámetros:
+\begin{equation}
+    \theta = \left( \mu(0), \mu(1), \sigma(0), \sigma(1), \lambda_1, \lambda_2 \right) 
+\end{equation}
+sin observar a los regímenes en sí. Los retornos no son un proceso de Markov, pero el par de retorno junto con el régimen sí es un proceso de Markov. De hecho es un modelo oculto de markov con observaciones continuas.
+
+Para este trabajo nos basamos en el artículo de Lux, que no requiere formas explícitas de la solución. Esto se basa en que:
+
+\begin{enumerate}
+    \item La densidades conjuntas de los incrementos diarios y de el régimen de término resuelven un sistema lineal de ecuaciones diferenciales parciales, estas son las ecuaciones de Fokker-Planck (forward Kolmogorov)
+
+    \item una transformada de Fourier transforma el sistema de ecuaciones diferenciales parciales en un sistema de ecuaciones diferenciales ordinarias que se resuelve a través de un exponencial de matrices
+
+    \item se aplica una transformada de Fourier inversa que nos regresa las densidades
+
+    \item la función de verosimilitud factorizada se evalúa a partir de la cadena de markov oculta
+\end{enumerate}
+
+\subsubsection{Datos, densidades condicionales y verosimilitud}
+
+Denotemos $r_k = log S_{kh} - log_S{(k-1)h}$ a los log-retornos diarios.
+
+\begin{observation}
+    El par $(r_k, \alpha_{kh} )$ es independiente del pasado, esto gracias a la propiedad de Markov condicionada en que $\alpha_{(k-1) h} = j$.
+
+    Además, el log-precio es homogéneo, o sea su incremento no depende del valor actual de S.
+
+    Entoces para toda $k$ , el par $(r_k, \alpha_{kh})$, dado el régimen anterior $\alpha_{(k-1)h}$ está descrito por la matriz de densidades
+    \begin{equation}
+        K_{ij}(y,h) = f(r_k = y, a_{kh} = i | \alpha_{(k-1)h} = j ), i,j \in \{ 0,1 \}
+    \end{equation}
+donde los renglones están indexadas por el régimen de término y las columnas por el régimen de comienzo. Si integramos con respecto a $y$, obtenemos las probabilidades de trancisión (de un día) de la cadena:
+\begin{equation}
+    \int_{\mathbb{R}} K_{ij} (y,h) dy = \mathbb{P} \left( \alpha_{kh} = i | \alpha_{(k-a)h} = j \right) = \left( e^{hQ^T} \right)_{ij}
+\end{equation}
+
+Entonces, la función de log-verosimilitud se puede factorizar así:
+
+\begin{equation}
+    L(\theta) = \prod_{k=1}^n f (r_k | r_{1:k-1};\theta)
+\end{equation}
+
+y las densidades se calculan recursivamente junto conlas probabilidades del régimen posterior a través del algoritmo forward.
+\end{observation}
+
+\subsubsection{Las ecuaciones de Fokker-Planck}
+
+Sea $Y_t$ el proceso de log-retorno con condición inicial $Y_0 = 0$ en un estado dado; esta es solución de $d Y_t = m ( \alpha_t) dt + \sigma(\alpha_t)) dW_t$ con $m(i) = \mu(i) - \frac{1}{2} \sigma^2 (i)$. Sean $u(y,t)$ y $w(y,t)$ las densidades conjuntas de $(y_t, \alpha_t = 0)$ y $(Y_t, \alpha_t = 1)$ respectivamente. 
+
+\begin{proposition}
+    \label{prop:fokker_planck}
+    Las densidades son soluciones del siguiente sistema lineal:
+    \begin{equation}
+        \partial_t u = -m(0) \partial_y u + \frac{1}{2}\sigma^2(0) \partial_{yy}u - \lambda_1 u + \lambda_2 w
+    \end{equation}
+    \begin{equation}
+        \partial_t w = -m(1) \partial_y w + \frac{1}{2}\sigma^2 (1) \partial_{yy} w + \lambda_1 u - \lambda_2 w
+    \end{equation}
+\end{proposition}
+
+Para difusiones con cambios de régimen, la relación entre el generador y el sistema de ecuaciones de Fokker-Planck, se estudia en \todo{referencia}. El sistema de Lux \todo{referencia}es el mismo, pero sin los coefucientes de deriva.
+
+\subsubsection{La transformada de Fourier y la transformada inversa}
+
+\subsubsection{Verosimilitud factorizada a través del algoritmo forward}
+
 \end{document}

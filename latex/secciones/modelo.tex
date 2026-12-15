@@ -1,4 +1,4 @@
-\documentclass[../proyexto.tex]{subfiles}
+\documentclass[../proyecto.tex]{subfiles}
 
 \begin{document}
 
@@ -53,7 +53,28 @@ Nos interesa extender esta definición para procesos en general, entonces consid
     Estas propiedades se cumplen para las integrales de procesos simples y se extienden a las integrales de procesos en general (usando la convergencia en $L^2(\Omega)$  de los primer y segundo momentos de sucesiones variables aleatorias).
 \end{observation}
 
-\todo[inline]{poner fórmula de Itô}
+\begin{definition}[Proceso de Itô.]
+    \label[def:proceso-ito]
+    Un proceso de Itô es un proceso estocástico que consiste en evaluar a la integral de Itô de $0$ a $t$, donde $t \in [0,T]$.
+\end{definition}
+
+\begin{theorem}[Fórmula de Itô]
+    \label{teo:ito}
+    Sea $X$ un proceso de Itô unidimensional tal que
+    \begin{equation*}
+        X_t = X_0 + \int_{0}^{t} b_s ds + \int_{0}^{t} dW_s
+    \end{equation*}
+\end{theorem}
+donde $(b_s)$ y $(a_s)$ son procesos adaptados y cuadrado integrables, y sea $f \in C^2 (\mathbb{R})$. Entonces $f(X_t)$ es un proceso de Itô y
+\begin{equation}
+    \label{eq:formula_ito}
+    f(X_t) = f(X_0) + \int_{0}^{t} f'(X_s) b_s ds + \int_{0}^{t} f0(X_s) a_s dW_s + \frac{1}{2} \int_{0}^{t} f00(X_s) a^2_s ds
+\end{equation}
+que también podemos expresar en su forma diferencial: $df(X_t) = f'(X_t)dX_t + \frac{1}{2}f''(X_t)(dX_t)^2$. Además calculamos los diferenciales cuadráticos con la siguiente regla:
+\begin{equation}
+    \label{eq:reglaito}
+    (dW)^2 = dt, dWdt = 0, (dt)^2=0
+\end{equation}
 
 La integral de Itô nos lleva a la definición de una ecuación diferencial estocástica, que en realidad es una ecuación integral estocástica pues propiamente no existe una derivada estocástica.
 
@@ -117,18 +138,39 @@ Ahora estudiemos el Movimiento Browniano Geométrico.
     con $\mu, \sigma \in \mathbb{R}  $ 
 \end{definition}
 
-\begin{observation}
-    \label{obs:sol_mbg}
-    Además, la solución de la EDE que define el movimiento browniano geométrico está dada explícitamente gracias a la fórmula de Itô.
+\begin{proposition}
+    \label{prop:sol_mbg}
+    Además, la solución de la EDE que define el movimiento browniano geométrico existe y está dada explícitamente gracias a la fórmula de Itô.
     \begin{equation}
         \label{eq:sol_mbg}
         S(t) = S_0 exp \left( \left( \mu - \frac{1}{2}\sigma^2 \right)t + \sigma W(t) \right) 
     \end{equation}
+c.s.
 
-\end{observation}
+Además $S_t > 0$ c.s. y $log S_t \sim N(log S_0 + ( \mu - \sigma^2/2)t, \sigma^2 t)$, es decir, $S_t$ se distribuye log-normal.
+\end{proposition}
 
-    \todo[inline]{poner calculos para obtener la solución}
-\subsubsection{Ecuaciones Diferenciales Estocásticas con Switching Markoviano}
+\begin{proof}
+    Sea $S$ definido por $dS_t = \mu S_t dt + \sigma S_t dW_t$ con $S_0 > 0$. Sabemos que este proceso existe porque los coeficientes de deriva y difusión son funciones lineales, entonces cumplen la condición de Lipchitz y de crecimiento lineal.
+
+    Ahora utilizamos la fórmula de Itô. Tomemos a $f(x) = log x$. Como $f'(x) = 1/x$ y $f''(x) = -1/x^2$,
+    \begin{equation}
+        d(logS_t) = \frac{dS_t}{S_t} - \frac{1}{2S^2_t} (dS_t)^2
+    \end{equation}
+luego, por la regla de Ito (\ref{eq:reglaito})
+\[ (dS_t)^2 = ( \mu S_t dt + \sigma S_t dW_t)^2 = \sigma^2 S_t^2 (dW_t)^2 = \sigma^2 S_t^2 dt \]
+entonces sustituímos y obtenemos que
+\begin{equation}
+    d(log S_t ) = \left( \mu - \frac{\sigma^2}{2}  \right) dt + \sigma dW_t 
+\end{equation}
+
+Como los coeficientes de la última ecuación son constantes, si integramos sobre $[0,t]$ obtenemos:
+\begin{equation*}
+    log S_t - log S_0 = \left( \mu - \frac{\sigma^2}{2} \right) t \sigma W_t    
+\end{equation*}
+y si exponenciamos, obtenemos la solución.
+\end{proof}
+
 
 Una difusión modulada por una cadena de Markov es una ecuación diferencial estocástica cuyos coeficientes dependen del estado 'actual' de la cadena de Markov.
 
@@ -152,7 +194,7 @@ Notemos que la cadena permanece en un cierto estado durante un tiempo que se dis
 
 La observación anterior garantiza la existencia de las difusiones Markov-moduladas (dado que $b$ y $\sigma$ cumplan las condiciones de Liptchitz y de crecimiento lineal).
 
-Supongamos ahora que $\alpha$ tiene dos estados: $\mathcal{M} = \{1,2\}$. Entonces su generador es
+Supongamos ahora que $\alpha$ tiene dos estados: $\mathcal{M} = \{0,1\}$. Entonces su generador es
 
 \[ Q =
 \begin{pmatrix}
@@ -160,9 +202,9 @@ Supongamos ahora que $\alpha$ tiene dos estados: $\mathcal{M} = \{1,2\}$. Entonc
     \lambda_2 & -\lambda_2 \\
 \end{pmatrix},
 \]
-donde $\lambda_1$ está asociado al estado $1$ y $\lambda_2$ está asociado al $2$.
+donde $\lambda_1$ está asociado al estado $0$ y $\lambda_2$ está asociado al $1$.
 
-En el contexto de esta aplicación, denotamos por $\mu(i)>0$ a la deriva y a la volatilidad, respectivamente, en el estado $i\in\mathcal{M}$. Y
+En el contexto de esta aplicación, denotamos por $\mu(i)>0$ y $\sigma(i)>0$  a la deriva y a la volatilidad, respectivamente, en el estado $i\in\mathcal{M}$. Y
 \begin{equation}
     m(i) = \mu(i) - \frac{1}{2}\sigma^2(i), i \in \mathcal{M}
 \end{equation}
@@ -200,10 +242,16 @@ entonces $S(t)$ es positiva y se distribuye log-normal casi seguramente.
 
 \begin{observation}
     \label{obs:sol_expl_sim}
-    Esta fórmula es escencial para la simulación.
+    Como entre cualesquiera dos saltos consecutivos de la cadena de Markov $\alpha$ los coeficientes son constantes, la solución exacta para el movimiento browniano geométrico se aplica en cada intervalo: condicionalmente sobre la trayectoria de $\alpha$ en $[s,t]$ 
+    El log-retorno se descompone en una suma de incrementos Gausianos sobre los segmentos:
+
+    \begin{equation}
+        log S_t - log S_s = \sum_k \left[ m(i_k) l_k + \sigma(i_k) \sqrt{l_k} Z_k \right], Z_k \sim N(0,1)
+    \end{equation}
+
+    donde $i_k$ es el estado en el segmento $k$ y $l_k$ su medida.
 \end{observation}
 
-\todo[inline]{conectar esto con la parte de simulación}
 
 \begin{observation}
     \label{obs:generador_par}
@@ -216,7 +264,7 @@ entonces $S(t)$ es positiva y se distribuye log-normal casi seguramente.
 
 \subsubsection{Ley condicional del log-retorno}
 
-Fijemos a un tiempo $t$ y sea $\Delta > 0$. Denotemos por $R$ al log-retorno en el intervalo $[t,t+\Delta]$ que está dado por:
+Fijemos a un tiempo $t$ y sea $\Delta > 0$. Denotemos por $R$ al log-retorno en el intervalo $[t,t+\Delta]$. Entonces:
 
 \begin{equation}
     \label{eq:log_ret}
@@ -235,7 +283,7 @@ y consideremos los siguientes casos:
             Las integrales en la ecuación \ref{eq:log_ret} tienen integrandos constantes $m_i$ y $\sigma_i$; entonces la primera integral es $m_i \Delta$ y la segunda es $\sigma_i(W(t+\Delta)-W(t))$ y se distribuye $N(0,\sigma_i^2\Delta)$.
         \end{proof}
 
-    \item \textbf{Cambio de régimen en } $\Delta$. Condicionalmente en la trayectoria de $\alpha(t)$ sobre $[t,t+\Delta]$: en particular en el tiempo de estancia $\tau = \int_{t}^{t+\Delta} \mathds{1}_{\{\alpha(u)=1\}}du$ (suponiendo que $\alpha(t)=1$), se tiene que:
+    \item \textbf{Cambio de régimen en } $\Delta$. Condicionalmente en la trayectoria de $\alpha(t)$ sobre $[t,t+\Delta]$: en particular en el tiempo de estancia $\tau = \int_{t}^{t+\Delta} \mathds{1}_{\{\alpha(u)=0\}}du$ (suponiendo que $\alpha(t)=0$), se tiene que:
 
         \begin{equation}
             \label{eq:distrib_logret}
@@ -258,9 +306,8 @@ y consideremos los siguientes casos:
         \end{proof}
 \end{enumerate}
 
-Ahora calculamos la distribución no-condicional de $R$.
-
-
-\todo[inline]{modelo de mezcla gaussiana: espantoso}
+\begin{observation}[Ley no-condicional]
+    La ley no-condicional del log-retorno es una mezcla de Gaussianas en el tiempo de estancia $\tau$. Su forma explícita es muy complicada, pero en este proyecto se calcula numéricamente a través de las ecuaciones de Fokker-Planck y transofmada de Fourier en la sección de inferencia.
+\end{observation}
 
 \end{document}

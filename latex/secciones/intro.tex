@@ -2,4 +2,16 @@
 
 \begin{document}
 
+El movimiento Browniano geométrico es el modelo clásico para precios de activos pues es positivo, tiene solución explícuta y sus log-retornos son Gaussianos e independientes. Una de sus limitaciones es que su deriva $\mu$ y su volatilidad $\sigma$ son constantes, entonces el modelo clásico no puede representar mercados que esten determinados por distintos regímenes. Empíricamente, estos fenómenos financieros muestran cambios de régimen.
+
+En este proyecto se estudia un modelo de movimiento browniano geométrico con cambios de régimen: ambos, la deriva y la difusión están modulados por una cadena de Markov a tiempo continuo que tiene regímenes alcista y bajista, con tiempos de estancia regidos por una matriz generadora $Q$. Entre los tiempos de salto, los coeficientes son constantes, entonces podemos aplicar la solución exacta en cada tiempo de estancia.
+
+La primera sección de el proyecto establece la teoría básica de las ecuaciones diferenciales estocásticas y formula el modelo del movimiento browniano geométrico y su extensión al modelo de cambios de régimen.
+
+La segunda sección del documento explica el proceso que se utilizó para simular las trayectorias a partir de la solución exacta del movimiento browniano geométrico y de los cambios de régimen de la cadena de Markov.
+
+La tercera sección establece la inferencia de parámetros de nuestro modelo a partir de los datos, sin observar a los regímenes. Este método está basado en el artículo de Lux, que ocupa a un sistema de Fokker-Planck y transformadas de Fourier.
+
+La cuarta sección, anexada como un cuaderno de Python, es la implementación práctica de estos conceptos: incluye la simulación: donde se ilustra el comportamiento del modelo en un periodo de diez años; y la inferencia, donde se valida con los datos sintéticos y se aplica a cinco años de retornos de NVIDIA.
+
 \end{document}
